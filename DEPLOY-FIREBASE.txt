@@ -1,0 +1,26 @@
+PUT SCHOOL DESK ON FIREBASE (version 1.8) - about 10 minutes
+=============================================================
+Before you start: firebase-config.js must have your real apiKey and appId (not PASTE-...).
+
+1. Install Node.js once if this PC does not have it: https://nodejs.org (the "LTS" button), then restart the PC.
+2. Open this folder in File Explorer. Click the address bar, type  cmd  and press Enter.
+   A black Command Prompt window opens in this folder.
+3. Sign in to Firebase (once per PC). Type, then press Enter:
+      npx firebase-tools@13 login
+   A browser page opens: choose the Google account that owns "pride-of-samara" and press Allow.
+4. Put the app and the database rules online. Type, then press Enter:
+      npx firebase-tools@13 deploy --only firestore:rules,hosting
+   Wait until it says "Deploy complete!" and shows the Hosting URL.
+5. Straight away, open that URL on your MAIN ADMIN PC and sign in as admin
+   (it becomes the first owner device and claims the old parent pages and form).
+6. Setup > Owner devices: add your phone (press Copy on the phone, send it to yourself, paste on the PC).
+7. Give everyone a new 6 to 8 digit PIN (people with an old PIN are marked "Old PIN - reset").
+
+What gets uploaded: index.html, sw.js, firebase-config.js, manifest.json and the icons.
+Not uploaded (firebase.json says so): folders starting with "_", .txt and .md files, the demo data, firestore.rules.
+The database rules are published separately by the same command.
+
+The old-page claim date in firestore.rules is 12 December 2026. If you publish after 9 December, tell Claude
+to move it, or change the line "timestamp.date(2026, 12, 12)" to about a week after you publish.
+
+To go back: unzip the zip you want from _versions over this folder and run step 4 again.

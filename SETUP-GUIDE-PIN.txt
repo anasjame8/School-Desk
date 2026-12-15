@@ -1,0 +1,165 @@
+PRIDE OF SAMARA - SCHOOL DESK, ONLINE WITH A PRIVATE LINK AND PIN CODES
+=======================================================================
+No email and no password for anybody. Each person opens your private link and types a PIN.
+Your data is stored online in Firebase (free plan), so every PC and phone sees the same data.
+Time needed: about 20 to 30 minutes, once.
+
+HOW IT KEEPS DATA SAFE (read this first)
+- All your data lives under a long secret key (24 random letters and numbers). Nobody can list or guess it.
+- A device must know the key to read or write anything. The key is inside the private link.
+- PINs (admin, HR, each teacher) are checked inside the app. The Firebase database cannot tell an admin from a
+  teacher. So rules like "teachers can edit only today's attendance" and "only admin/HR see fees" are enforced
+  by the screens, not by the database. A technical person who has the private link could bypass them.
+- Anyone who gets the private link can open your data. Keep it private (not in public WhatsApp groups).
+- If you later need rules that the database itself enforces, use the other package: Online-Firebase-Long-Term
+  (email sign-in). You can move your data across with the Archive tab (Backup, then Restore).
+
+WHAT YOU NEED
+- A Google account (any Gmail) to open Firebase. This is only for YOU, the owner, to set it up once.
+  Teachers never see Firebase.
+- This folder (index.html, firebase-config.js, firestore.rules ...).
+
+STEP 1 - Create the Firebase project
+1. Open https://console.firebase.google.com and sign in with your Google account.
+2. Press "Create a project". Name: pride-of-samara. Turn Google Analytics OFF. Create.
+
+STEP 2 - Turn on Anonymous sign-in (this replaces usernames and passwords)
+1. Left menu: Build > Authentication > Get started.
+2. Tab "Sign-in method" > Anonymous > switch it ON > Save.
+   (Leave Email/Password OFF.) Anonymous sign-in gives every device a hidden ID by itself.
+
+STEP 3 - Create the database
+1. Left menu: Build > Firestore Database > Create database.
+2. Choose "Production mode". Pick a location close to Iraq (for example europe-west1 or eur3). Create.
+
+STEP 4 - Connect the app to your project
+1. Project settings (gear icon) > General > "Your apps" > press the web icon  </>
+2. Nickname: School Desk. Do NOT tick Hosting here. Press Register app.
+3. You will see a block called firebaseConfig = { apiKey: ..., authDomain: ..., projectId: ... ... }.
+4. Open firebase-config.js from this folder in Notepad. Replace each PASTE-... value with the values
+   from that block. Keep the quotation marks. Save the file.
+
+STEP 5 - Publish the database rules
+1. Firestore Database > tab "Rules".
+2. Delete everything there. Open firestore.rules from this folder, copy ALL of it and paste it. Press Publish.
+
+STEP 6 - Put the app online (free). Pick ONE way:
+ A) Netlify (easiest): open https://app.netlify.com/drop and drag this whole folder onto the page.
+    You get an address like https://something.netlify.app (you can rename it in Site settings).
+ B) Firebase Hosting: Build > Hosting > Get started and follow the 3 commands it shows (needs Node.js).
+    Choose this folder as the public folder.
+If the app later shows an error about an "unauthorized domain", open Authentication > Settings >
+Authorized domains > Add domain, and add your address (without https://).
+
+STEP 7 - First run: create your school and your private link (admin only, once)
+1. Open your online address in your browser.
+2. Press "I am the admin: create a new school".
+3. The app shows your PRIVATE LINK (address + #k=...). Press "Copy link" and SAVE it somewhere safe
+   (a password manager, a note on your phone, a message to yourself). It is the only way into your data.
+4. Press "I saved it, continue".
+5. Setup tab > "PIN logins": set the ADMIN PIN (6 to 8 digits). Logins are now ON.
+6. Add classes, teachers and students (or restore DEMO-DATA-restore-me.json in the Archive tab to try it,
+   and delete it before real children). Then open the Teachers tab and press "Set PIN" for each teacher.
+   If a finance person will handle fees, set an HR PIN in the same Setup card (optional; the admin can also edit fees).
+
+STEP 8 - Give access to teachers and the HR person
+1. Send each person the private link (WhatsApp private chat) AND their own PIN in a separate message.
+2. They open the link once. The link stores the key on their device and then removes it from the address bar.
+   After that the normal address works on that device. On a phone: Chrome menu > Add to Home screen.
+3. They pick their name, type their PIN and keep "Keep me signed in on this device" ticked.
+   If a device clears its browser data, they just open the private link again.
+You can see the private link again any time: sign in as admin and press the key button
+"Private link" at the bottom corner.
+
+DAILY USE
+- Everything saves online at once and shows on every device.
+- Back up every week: Archive tab > Download full backup (keep the file safe). The Local app can also read this backup.
+- Lost PIN: the admin sets a new PIN for that person (Teachers tab > Set PIN).
+- Lost admin PIN: open the Firebase console > Firestore Database > schools > your key > meta > auth and delete
+  the field "admin". Logins are then off; set a new admin PIN straight away.
+- To stop an old device: there is no way to remove one device without changing the key. To change the key, create a
+  new school (new private link), restore your backup into it, and stop using the old link.
+
+FREE PLAN LIMITS
+Firebase's free (Spark) plan gives roughly 50,000 reads and 20,000 writes per day. One kindergarten with a few
+teachers is far below that. Check Usage in the Firebase console now and then.
+
+LIMITS OF THIS PACKAGE (honest list)
+- Tested against a simulated Firebase here, not against a real Firebase project. Do the first-run test yourself:
+  create the school, set the admin PIN, add one teacher with a PIN, open the private link on a phone and sign in.
+- PIN checks and role limits are in the app, not in the database (see the top of this file).
+- Reminders (fees, absences) show only when someone opens the app. No emails or push messages.
+
+
+=== UPDATING TO THE NEW VERSION (13 new features) ===
+1. Replace index.html with the new one. KEEP your own firebase-config.js.
+2. In Firebase Console > Firestore Database > Rules: paste the new firestore.rules and press Publish
+   (it adds the rule for the parent portal and the new sections).
+3. In Command Prompt, in the folder that holds firebase.json:  firebase deploy --only hosting
+New: child profile + pickup people, pickup list, admissions, year rollover, discounts, expenses, payroll,
+profit, daily reports, birthdays, activity log, backup reminder, parent portal (Portal tab).
+
+=== QR CODE FOR EVERY CHILD (parents: view only) ===
+Admin > Parents tab > press "Enable for all" > press "Print QR cards" (or "QR" next to one child).
+Print, cut, and give each parent their child's card. Scanning it opens a view-only page with
+attendance, grades, the teacher note, fees and daily reports. No login, no phone numbers or medical info.
+The QR is a secret link: if a card is lost, press "Turn off" for that child, then "Enable" again to get a new one.
+
+=== MORE NEW FEATURES (publish the new firestore.rules again!) ===
+1. ONLINE REGISTRATION FORM: Admissions tab > "Turn on form". Print the QR poster and put it at the door.
+   Parents scan, fill in the form, and the application appears in your Admissions list automatically.
+   Set the school WhatsApp number in the same tab. (The form can be turned off any time.)
+2. GATE CHECK: Today > Gate check. Scan the child's QR card (Chrome on Android) or type the name.
+   Shows the child's photo, allergies and the people allowed to collect. Press "Handed to" to record it.
+3. PARENT PAGE: now has the school calendar and buttons to message the school on WhatsApp (absence / call me).
+4. CALENDAR tab: holidays, parents meetings, trips, exams (admin edits; teachers view; parents see the next ones).
+5. HEALTH LOG: Today > Health log. Accidents, illness, medicine given. Print a signed notice for the parent.
+6. Fee receipts are now in Arabic and English.
+Note: anyone who knows the registration link can SEND an application, so the form has size limits and a spam trap.
+From version 1.2 only owner devices can read the inbox (see "VERSION 1.2" below).
+
+=== EVEN MORE NEW FEATURES (publish the new firestore.rules again if you use the e-mail version) ===
+- AUTO-LOCK: Archive tab > Security. Signs the device out after 2/5/10/30 idle minutes (only when an admin PIN is set).
+- SHARE BACKUP: Archive tab > "Share backup" sends the backup file by WhatsApp, Drive or email from the phone.
+- FEE REMINDERS: Fees tab now lists unpaid children with a WhatsApp button for each parent.
+- CHARTS on the Overview: income vs costs (6 months), attendance trend, children per class.
+- GROWTH AND VACCINES: Today > Health log > "Growth and vaccines" (also on the Gate check card).
+- OPERATIONS tab (admin): Stock (uniforms, books, low-stock alert, sales), Transport (buses, assign children, print lists), Staff leave (allowance and balance).
+
+
+=== VERSION 1.2 AND LATER (1.3, 1.4): SAFER PINS, OWNER DEVICES, WORKS OFFLINE ===
+Do these steps in this order, on the day you switch.
+1. Make sure firebase-config.js has your real apiKey and appId (not PASTE-...). Keep your own copy.
+2. Firebase Console > Firestore Database > Rules: paste the new firestore.rules and press Publish.
+   Near the top there is a date (LEGACY_UNTIL, 31 January 2027). If you publish later than mid-January,
+   change it to about two weeks after the day you publish.
+3. Put the new files online (index.html and sw.js; keep your firebase-config.js).
+4. FIRST open the app on your main admin PC and sign in as admin. This PC becomes the first "owner device".
+   Do this before any teacher opens the app.
+5. Setup > Owner devices: add your phone as a second owner device. On the phone, sign in as admin, open
+   Setup and press Copy next to "This device ID", then send it to yourself. On the PC paste it under
+   "Add a device ID" and press Add device.
+   Keep at least two owner devices. Only owner devices can change PINs, parent pages, the registration
+   form and read its applications.
+6. On an owner device: Parents tab > "Publish now", then open the Admissions tab once. This attaches the
+   old parent pages and the registration form to your owner devices. Do it before the LEGACY_UNTIL date.
+7. PINs must now be 6 to 8 digits. People with an old PIN are marked "Old PIN - reset" (Setup for admin/HR,
+   Teachers tab for teachers). Give each of them a new 6 to 8 digit PIN. Old PINs keep working until then.
+8. Offline: if the internet drops, a brown bar says "Offline". Work goes on; changes are kept on that device
+   and sync later. Do NOT clear browser data on a device that shows the Offline bar.
+9. Data loading: to stay inside the free daily limit, each device loads attendance, staff attendance, daily
+   reports, the Health log and stock moves from 1 August of this school year, and payments, expenses and
+   report notes from 1 February (version 1.3). Archive copies load only when you open the Archive tab.
+   Setup > Data loading > "Load all years" shows older years on that device (uses more of the daily limit).
+   The year rollover asks you to turn this on first. Backups always contain every year.
+10. Setup > Diagnostics lists recent errors. "Copy report" puts them on the clipboard to send to your helper.
+11. If a bar says "A new version is ready", tap it to reload.
+12. The "Private link" button is now in Setup > PIN logins (it no longer floats over the screen).
+
+If ALL owner devices are lost (phone reset, browser data cleared):
+- On a new device sign in as admin, open Setup and copy "This device ID".
+- Firebase Console > Firestore Database > schools > your key > meta > owner: note the value of "g".
+- Open the collection deviceGroups > the document with that id > field "uids" > add the new device ID.
+
+What is still NOT protected in 1.2 and later (see DECISIONS-NEEDED.md): anyone with the private link can still read
+and change school records, and PIN hashes are still readable by such a person (now much slower to crack).

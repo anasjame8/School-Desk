@@ -1,0 +1,19 @@
+SCHOOL DESK - HOW TO OPEN (teachers)
+1. Open the private link the school admin sent you. Do this once on each phone or PC.
+2. Pick your name, type your PIN, keep "Keep me signed in" ticked, press Sign in.
+3. Next time just open the normal address (or the icon on your home screen).
+4. Do not share the link or your PIN.
+5. Forgot your PIN? Ask the admin to set a new one.
+If the page asks for a "school key", open the private link again.
+6. Your PIN is now 6 to 8 digits. If the admin gives you a new one, use it from then on.
+7. If a brown "Offline" bar appears, keep working and do not clear browser data. If a bar says a new version is ready, tap it.
+
+مكتب المدرسة - طريقة الدخول (للمعلمين)
+١. افتح الرابط الخاص الذي أرسله لك مدير المدرسة. افعل ذلك مرة واحدة على كل هاتف أو جهاز.
+٢. اختر اسمك واكتب رمزك واترك خيار "ابقني مسجلا" مفعلا ثم اضغط دخول.
+٣. في المرة القادمة افتح العنوان العادي (أو الأيقونة على الشاشة الرئيسية).
+٤. لا تشارك الرابط ولا رمزك مع أحد.
+٥. نسيت رمزك؟ اطلب من المدير تعيين رمز جديد.
+إذا طلبت الصفحة "مفتاح المدرسة" فافتح الرابط الخاص مرة أخرى.
+٦. رمزك الآن من 6 إلى 8 أرقام. إذا أعطاك المدير رمزا جديدا فاستخدمه من الآن.
+٧. إذا ظهر شريط بني «لا يوجد إنترنت» فتابع العمل ولا تمسح بيانات المتصفح. وإذا ظهر شريط «نسخة جديدة جاهزة» فاضغط عليه.

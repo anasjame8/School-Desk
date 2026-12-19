@@ -6,6 +6,13 @@ How version numbers work:
 - Before an update is applied, the current version is saved as _versions/School-Desk-v<number>.zip, so you can always go back.
 - VERSION.txt always holds the current number.
 
+## 1.12 (2026-12-19): install on a PC + automatic backup
+- "Install on this PC" button on the sign-in screen and in Setup → Archive (Chrome or Edge). It gives the PC its own app icon, and the app opens without internet. The button hides once the app is installed.
+- Automatic backup (admin only, set up on each PC) in Setup → Archive: choose a backup folder once, then pick "Every 12 hours" or "Once a day" (default). The app saves school-backup-auto-YYYY-MM-DD-HHMM.json there by itself and keeps the newest 30. "Back up now" and "Stop automatic backup" buttons are there too.
+- If the browser asks again for permission to use the folder (often after a restart), a yellow bar says "Backups are paused" with an "Allow" button. If the folder is gone, the bar asks you to choose it again.
+- The app must be open to save. A save that was due while the PC was off happens as soon as the app is opened.
+- Browsers that can't use a folder save to Downloads instead.
+
 ## 1.11 (2026-12-19)
 - The app's name is now "School/Kindergarten Management" (Arabic: إدارة المدرسة/الروضة). "Pride of Samara" was only an example name. A school that already saved its own name in Settings keeps it.
 - Fixed the Firebase project name in the settings file and the upload scripts: the real project is "pride-of-samarra" (two r's). The old spelling made uploads fail with "Failed to get Firebase project".

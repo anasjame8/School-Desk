@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-VrVw2FvhF7lm6mmE9hSLfh2xoToNCQcEEmuRIrRSnw0=' 'sha256-kQUUVm4+063v63Ec5GFT7rNR72sohe9Pc71pwk0SOuA=' 'sha256-Pcin3nncprdaSELOFSd/MBoInEtAZon6JjAjTEtePas='; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-dVreSyFQDLaNSlv6oGh+WuJ0/OzZCn6E+l7jDREzaHc=' 'sha256-K5Ph7RuQJM8fEQvx8U94XT1/p6BkGgQPzozY8RgfrEg=' 'sha256-AFm6KWKbOY5LkF4mOMj2kUVtf04CFNH6Qw8F7Id2z4Y='; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2e6b3f">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -247,7 +247,7 @@ html.xp,html.xp body{background:#fff!important}
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="false"></div>
 <script>
 /* v1.2: app version and a small error log shared by both scripts (finding 7: no more silent errors) */
-const APP_VERSION="1.11";window.APP_VERSION=APP_VERSION;
+const APP_VERSION="1.12";window.APP_VERSION=APP_VERSION;
 window.__SD_ERRS=[];
 /* v1.9: only real images and colours may reach the page (stored data is never trusted as HTML) */
 window.safeImg=function(u){u=String(u||"");return/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=\s]+$/.test(u)?u.replace(/\s+/g,""):""};
@@ -258,6 +258,12 @@ addEventListener("error",function(ev){sdLog("error",ev.error||ev.message)});
 </script>
 <script>
 /* Online with PIN logins: Firebase Anonymous sign-in + Firestore under a secret school key. No email or password. */
+/* v1.12 install button: top level so the beforeinstallprompt event is kept before the sign-in overlay is drawn. */
+window.__sdInstalled=function(){try{if(localStorage.getItem("sd-installed")==="1")return true}catch(e){}try{if(window.matchMedia&&matchMedia("(display-mode: standalone), (display-mode: minimal-ui), (display-mode: window-controls-overlay)").matches)return true}catch(e){}return!!window.navigator.standalone};
+window.__sdHideInstall=function(){var b=document.getElementById("sdInstallBtn");if(b)b.remove();document.querySelectorAll(".sd-inst-card").forEach(function(n){n.remove()})};
+window.__sdInstallPress=async function(){var e=window.__sdInstallEvt;if(!e)return"help";window.__sdInstallEvt=null;try{e.prompt();var c=await e.userChoice;return c&&c.outcome==="accepted"?"accepted":"dismissed"}catch(err){sdLog("install",err);return"help"}};
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__sdInstallEvt=e;try{localStorage.removeItem("sd-installed")}catch(_){}});
+window.addEventListener("appinstalled",function(){window.__sdInstallEvt=null;try{localStorage.setItem("sd-installed","1")}catch(e){}window.__sdHideInstall()});
 (function(){
   window.__LOCAL=true;window.__ONLINEPIN=true;
   var CFG=window.FIREBASE_CONFIG||{},KS="sd-key",SK="samara-session-v1";
@@ -271,7 +277,7 @@ addEventListener("error",function(ev){sdLog("error",ev.error||ev.message)});
       npT:"This school has no admin PIN",npP:"Anyone who opens this link becomes admin until an admin PIN is set. Continue only if you are the school admin, then set the admin PIN in Setup straight away.",npYes:"I am the admin, continue",
       setupT:"Setup needed",setupP:"Open firebase-config.js and paste your Firebase settings. The SETUP-GUIDE-PIN.txt file explains how.",
       anonT:"Turn on Anonymous sign-in",anonP:"In the Firebase console open Build, Authentication, Sign-in method and turn on Anonymous.",rulesT:"Database rules blocked access",rulesP:"Publish the firestore.rules file from this folder in Firebase, Firestore Database, Rules. Then reload.",netT:"No connection",netP:"Check the internet and reload.",retry:"Reload",
-      linkBtn:"Private link",linkT:"Private link to your school",linkP:"Anyone with this link can open your school data and use the PIN screen. Keep it private. Changing it later is not possible, so treat it like a key.",close:"Close",chk:"Checking…",noCrypto:"This browser cannot check PINs safely. Open the app over https in Chrome, Safari, Edge or Firefox.",quotaT:"Daily free limit reached",quotaP:"The school's free Firebase allowance for today is used up. It resets at about 10 to 11 in the morning, Baghdad time. Try again then, or ask the admin to move the project to the pay-as-you-go plan.",offB:"Offline. Changes are kept on this device and will sync when the internet returns. Do not clear browser data.",updB:"A new version is ready. Tap here to reload."},
+      linkBtn:"Private link",linkT:"Private link to your school",linkP:"Anyone with this link can open your school data and use the PIN screen. Keep it private. Changing it later is not possible, so treat it like a key.",close:"Close",chk:"Checking…",noCrypto:"This browser cannot check PINs safely. Open the app over https in Chrome, Safari, Edge or Firefox.",quotaT:"Daily free limit reached",quotaP:"The school's free Firebase allowance for today is used up. It resets at about 10 to 11 in the morning, Baghdad time. Try again then, or ask the admin to move the project to the pay-as-you-go plan.",offB:"Offline. Changes are kept on this device and will sync when the internet returns. Do not clear browser data.",updB:"A new version is ready. Tap here to reload.",instBtn:"Install on this PC",instHelp:"In Chrome: menu (⋮) → Install “School/Kindergarten Management”. In Edge: menu (…) → Apps → Install this site as an app. Then open it from the desktop icon; it works without internet.",instDone:"Installed"},
     ar:{sub:"مكتب المدرسة",pick:"من أنت؟",pin:"الرمز",go:"دخول",bad:"رمز خاطئ",wait:"محاولات كثيرة. انتظر قليلا.",nopin:"لا رمز بعد",admin:"المدير",hr:"الموارد البشرية",lang:"English",keep:"ابقني مسجلا على هذا الجهاز",
       keyT:"مفتاح المدرسة",keyP:"افتح الرابط الخاص من مدير المدرسة، أو الصق مفتاح المدرسة هنا.",keyPh:"مفتاح المدرسة",keyGo:"افتح المدرسة",keyBad:"يجب أن يكون المفتاح ٢٠ حرفا ورقما أو أكثر.",keyNew:"أنا المدير: أنشئ مدرسة جديدة",
       newT:"رابطك الخاص",newP:"احفظ هذا الرابط الآن. هو الطريق الوحيد إلى بيانات مدرستك. افتحه مرة واحدة على كل جهاز وهاتف، وبعدها يعمل العنوان العادي هناك. لا تشاركه في مجموعات عامة.",newGo:"حفظته، تابع",copy:"انسخ الرابط",copied:"تم النسخ",
@@ -280,7 +286,7 @@ addEventListener("error",function(ev){sdLog("error",ev.error||ev.message)});
       npT:"هذه المدرسة بلا رمز مدير",npP:"كل من يفتح هذا الرابط يصبح مديرا إلى أن يُعيَّن رمز للمدير. تابع فقط إذا كنت مدير المدرسة، ثم عيّن رمز المدير في الإعدادات فورا.",npYes:"أنا المدير، تابع",
       setupT:"الإعداد مطلوب",setupP:"افتح الملف firebase-config.js والصق إعدادات Firebase. ملف SETUP-GUIDE-PIN.txt يشرح الطريقة.",
       anonT:"فعّل الدخول المجهول",anonP:"في لوحة Firebase افتح Build ثم Authentication ثم Sign-in method وفعّل Anonymous.",rulesT:"قواعد قاعدة البيانات منعت الوصول",rulesP:"انشر الملف firestore.rules من هذا المجلد في Firebase، قاعدة بيانات Firestore، القواعد. ثم أعد التحميل.",netT:"لا يوجد إنترنت",netP:"تحقق من الإنترنت وأعد التحميل.",retry:"إعادة التحميل",
-      linkBtn:"الرابط الخاص",linkT:"الرابط الخاص بمدرستك",linkP:"أي شخص لديه هذا الرابط يستطيع فتح بيانات مدرستك وشاشة الرمز. احتفظ به سرا. لا يمكن تغييره لاحقا، فعامله كمفتاح.",close:"إغلاق",chk:"جارٍ التحقق…",noCrypto:"هذا المتصفح لا يستطيع التحقق من الرمز بأمان. افتح التطبيق عبر https في Chrome أو Safari أو Edge أو Firefox.",quotaT:"تم بلوغ الحد المجاني اليومي",quotaP:"انتهت حصة Firebase المجانية للمدرسة لهذا اليوم. تتجدد نحو الساعة 10 إلى 11 صباحاً بتوقيت بغداد. حاول عندها، أو اطلب من المدير نقل المشروع إلى خطة الدفع حسب الاستخدام.",offB:"لا يوجد إنترنت. التغييرات محفوظة على هذا الجهاز وستُزامَن عند عودة الإنترنت. لا تمسح بيانات المتصفح.",updB:"نسخة جديدة جاهزة. اضغط هنا لإعادة التحميل."}};
+      linkBtn:"الرابط الخاص",linkT:"الرابط الخاص بمدرستك",linkP:"أي شخص لديه هذا الرابط يستطيع فتح بيانات مدرستك وشاشة الرمز. احتفظ به سرا. لا يمكن تغييره لاحقا، فعامله كمفتاح.",close:"إغلاق",chk:"جارٍ التحقق…",noCrypto:"هذا المتصفح لا يستطيع التحقق من الرمز بأمان. افتح التطبيق عبر https في Chrome أو Safari أو Edge أو Firefox.",quotaT:"تم بلوغ الحد المجاني اليومي",quotaP:"انتهت حصة Firebase المجانية للمدرسة لهذا اليوم. تتجدد نحو الساعة 10 إلى 11 صباحاً بتوقيت بغداد. حاول عندها، أو اطلب من المدير نقل المشروع إلى خطة الدفع حسب الاستخدام.",offB:"لا يوجد إنترنت. التغييرات محفوظة على هذا الجهاز وستُزامَن عند عودة الإنترنت. لا تمسح بيانات المتصفح.",updB:"نسخة جديدة جاهزة. اضغط هنا لإعادة التحميل.",instBtn:"تثبيت على هذا الحاسوب",instHelp:"في Chrome: القائمة (⋮) ← تثبيت «إدارة المدرسة/الروضة». في Edge: القائمة (…) ← التطبيقات ← تثبيت هذا الموقع كتطبيق. ثم افتحه من أيقونة سطح المكتب؛ يعمل بدون إنترنت.",instDone:"تم التثبيت"}};
   function tx(k){return T[lang][k]}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   var CSS='#loginOverlay{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:16px;background:#f3f5f2;color:#1f2a24;font-family:system-ui,Segoe UI,Tahoma,sans-serif;overflow:auto}@media(prefers-color-scheme:dark){#loginOverlay{background:#121a15;color:#e8eee9}#loginOverlay .box{background:#1a2520;border-color:#2e3d34}#loginOverlay select,#loginOverlay input{background:#121a15;color:#e8eee9;border-color:#2e3d34}}#loginOverlay .box{width:min(420px,100%);background:#fff;border:1px solid #d9dfd9;border-radius:14px;padding:22px}#loginOverlay h1{font-size:24px;margin:0 0 4px}#loginOverlay h2{font-size:18px;margin:0 0 8px}#loginOverlay .sb{margin:0 0 14px;opacity:.8}#loginOverlay p{line-height:1.5}#loginOverlay label{display:block;font-weight:600;margin:12px 0 4px}#loginOverlay select,#loginOverlay input[type=text],#loginOverlay input[type=password],#loginOverlay input[type=tel]{width:100%;box-sizing:border-box;padding:11px;font:inherit;border:1px solid #c5cdc6;border-radius:8px;background:#fff;color:inherit}#loginOverlay .go{width:100%;margin-top:14px;padding:12px;font:inherit;font-weight:700;border:0;border-radius:999px;background:#2e6b3f;color:#fff;cursor:pointer}#loginOverlay .ln{width:100%;margin-top:8px;padding:10px;font:inherit;border:1px solid #c5cdc6;border-radius:999px;background:transparent;color:inherit;cursor:pointer}#loginOverlay .er{min-height:22px;margin-top:10px;color:#b3261e;font-weight:600}#loginOverlay .lk{word-break:break-all;direction:ltr;text-align:left;padding:10px;border:1px dashed #8a948d;border-radius:8px;font-size:13px;user-select:all}';
@@ -447,7 +453,7 @@ addEventListener("error",function(ev){sdLog("error",ev.error||ev.message)});
     claimAll().catch(function(e){sdLog("claim",e)});
     try{netUI()}catch(e){sdLog("net-ui",e)}}
   function showLogin(res,teachers,st){
-    function paint(){screen('<label for="who">'+esc(tx("pick"))+'</label><select id="who"></select><label for="pn">'+esc(tx("pin"))+'</label><input id="pn" type="password" inputmode="numeric" autocomplete="current-password" dir="ltr"><label style="display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px"><input id="keep" type="checkbox" checked style="width:22px;height:22px;margin:0"> '+esc(tx("keep"))+'</label><button class="go" id="gob" type="button">'+esc(tx("go"))+'</button>',function(o){
+    function paint(){screen('<label for="who">'+esc(tx("pick"))+'</label><select id="who"></select><label for="pn">'+esc(tx("pin"))+'</label><input id="pn" type="password" inputmode="numeric" autocomplete="current-password" dir="ltr"><label style="display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px"><input id="keep" type="checkbox" checked style="width:22px;height:22px;margin:0"> '+esc(tx("keep"))+'</label><button class="go" id="gob" type="button">'+esc(tx("go"))+'</button>'+(window.__sdInstalled()?"":'<button class="ln" id="sdInstallBtn" type="button">'+esc(tx("instBtn"))+'</button><div id="sdInstMsg" role="status" style="margin-top:8px;line-height:1.5;font-size:14px"></div>'),function(o){
         var sel=o.querySelector("#who");function opt(v,t2,dis){var q=document.createElement("option");q.value=v;q.textContent=t2;q.disabled=!!dis;sel.appendChild(q)}
         sel.onchange=function(){var k=o.querySelector("#keep");if(k)k.checked=!(sel.value==="admin"||sel.value==="hr")};opt("admin",tx("admin"));if(auth.hr)opt("hr",tx("hr"));teachers.slice().sort(function(a,b){return(a.o||0)-(b.o||0)}).forEach(function(x){var has=!!(auth.t||{})[x.id];opt(x.id,x.name+(has?"":" ("+tx("nopin")+")"),!has)});
         async function go(){var err=o.querySelector("#er"),btn=o.querySelector("#gob");if(btn.disabled)return;if(Date.now()<lockUntil){err.textContent=tx("wait");return}
@@ -459,7 +465,7 @@ addEventListener("error",function(ev){sdLog("error",ev.error||ev.message)});
           session=who==="admin"?{role:"admin"}:who==="hr"?{role:"hr"}:{role:"teacher",tid:who};
           try{(o.querySelector("#keep").checked?localStorage:sessionStorage).setItem(SK,JSON.stringify(session))}catch(e){}
           ov.remove();ov=null;res()}
-        o.querySelector("#gob").onclick=go;o.querySelector("#pn").addEventListener("keydown",function(e){if(e.key==="Enter")go()});var kp=o.querySelector("#keep");if(kp)kp.checked=!(sel.value==="admin"||sel.value==="hr");setTimeout(function(){o.querySelector("#pn").focus()},50)})}
+        o.querySelector("#gob").onclick=go;var ib=o.querySelector("#sdInstallBtn");if(ib)ib.onclick=async function(){var im=o.querySelector("#sdInstMsg"),r=await window.__sdInstallPress();if(im)im.textContent=r==="accepted"?tx("instDone"):r==="help"?tx("instHelp"):""};o.querySelector("#pn").addEventListener("keydown",function(e){if(e.key==="Enter")go()});var kp=o.querySelector("#keep");if(kp)kp.checked=!(sel.value==="admin"||sel.value==="hr");setTimeout(function(){o.querySelector("#pn").focus()},50)})}
     paint()}
   function ensureLogin(){if(!gate)gate=ensureLogin0();return gate}
   var db={doc:function(p){return fs.doc(P+p)},collection:function(c){return fs.collection(P+c)}};
@@ -504,7 +510,7 @@ addEventListener("error",function(ev){sdLog("error",ev.error||ev.message)});
 <script>
 (function(){
 "use strict";
-var sdLog=window.sdLog||function(c,e){try{console.warn(c,e)}catch(_){}};var APP_VERSION=window.APP_VERSION||"1.11";
+var sdLog=window.sdLog||function(c,e){try{console.warn(c,e)}catch(_){}};var APP_VERSION=window.APP_VERSION||"1.12";
 var TR={en:{
 n10_close:"Close",app:"School desk",admin:"Admin",teacher:"Teacher",lang:"العربية",viewAs:"Teacher view",adminView:"Admin",
 nOverview:"Overview",nTimetable:"Timetable",nAttendance:"Attendance",nGrades:"Grades",nReports:"Reports",nTeachers:"Teachers",nStudents:"Students",nSetup:"Setup",nWeek:"My week",
@@ -2303,7 +2309,7 @@ X({
  x_logNone:["Nothing logged yet.","لا يوجد نشاط مسجل بعد."],x_logWho:["Who","من"],x_logWhat:["What","ماذا"],x_logWhen:["When","متى"],x_logAdd:["added or changed","إضافة أو تعديل"],x_logDel:["deleted","حذف"],
  x_logFilter:["Show","عرض"],x_logAll:["Everything","كل شيء"],
  x_col_students:["Children","الأطفال"],x_col_teachers:["Teachers","المعلمون"],x_col_classes:["Classes","الصفوف"],x_col_subjects:["Subjects","المواد"],x_col_payments:["Payments","الدفعات"],x_col_feeplans:["Fees and discounts","الرسوم والخصومات"],x_col_expenses:["Expenses","المصاريف"],x_col_payroll:["Payroll","الرواتب"],x_col_assessments:["Assessments","التقييمات"],x_col_scores:["Grades","العلامات"],x_col_attendance:["Attendance","الحضور"],x_col_requests:["Attendance requests","طلبات الحضور"],x_col_settings:["Settings","الإعدادات"],x_col_archive:["Snapshots","النسخ المحفوظة"],x_col_applicants:["Admissions","التسجيل"],x_col_staffatt:["Staff attendance","حضور الموظفين"],x_col_dailyreports:["Daily reports","التقارير اليومية"],x_col_notes:["Report notes","ملاحظات التقارير"],x_col_skills:["Skills","المهارات"],x_col_timetable:["Timetable","الجدول"],
- x_bkTitle:["Backup reminder","تذكير بالنسخ الاحتياطي"],x_bkNever:["No backup file has been downloaded yet.","لم يتم تنزيل ملف نسخة احتياطية بعد."],x_bkOld:["Last backup file was","آخر نسخة احتياطية كانت قبل"],x_bkDays:["days ago.","يوما."],x_bkNow:["Download backup","تنزيل نسخة احتياطية"],x_bkLater:["Remind me tomorrow","ذكرني غدا"],
+ x_abkTitle:["Automatic backup","النسخ الاحتياطي التلقائي"],x_abkHelp:["Saves a copy of all data on a schedule, so you can restore it if something goes wrong.","يحفظ نسخة من جميع البيانات تلقائياً حسب الجدول، لتتمكن من استعادتها إذا حدث خطأ."],x_abkNoFolder:["No folder chosen","لم يُختر مجلد"],x_abkDlMode:["Saved to Downloads","تُحفظ في مجلد التنزيلات"],x_abkLast:["Last automatic backup","آخر نسخة احتياطية تلقائية"],x_abkNever:["never","لم تُحفظ بعد"],x_abkPick:["Choose backup folder","اختيار مجلد النسخ الاحتياطي"],x_abkDlBtn:["Save to Downloads automatically","الحفظ التلقائي في مجلد التنزيلات"],x_abkHow:["How often","كم مرة"],x_abkEvery12:["Every 12 hours","كل 12 ساعة"],x_abkDay:["Once a day","مرة واحدة يومياً"],x_abkNow:["Back up now","نسخ احتياطي الآن"],x_abkOff:["Stop automatic backup","إيقاف النسخ الاحتياطي التلقائي"],x_abkOffTxt:["Automatic backup is off.","النسخ الاحتياطي التلقائي متوقف."],x_abkPaused:["Backups are paused: allow the backup folder","النسخ الاحتياطية متوقفة: اسمح بالوصول إلى مجلد النسخ الاحتياطي"],x_abkAllow:["Allow","السماح"],x_abkRepick:["Backups are paused: choose the backup folder again","النسخ الاحتياطية متوقفة: اختر مجلد النسخ الاحتياطي مرة أخرى"],x_abkSaved:["Automatic backup saved","تم حفظ النسخة الاحتياطية التلقائية"],x_instTitle:["Install on this PC","تثبيت على هذا الحاسوب"],x_instCardHelp:["Adds the app to this computer so it opens from its own icon.","تضيف التطبيق إلى هذا الحاسوب ليُفتح من أيقونته الخاصة."],x_instBtn:["Install now","تثبيت الآن"],x_instDone:["Installed","تم التثبيت"],x_instHelp:["In Chrome: menu (⋮) → Install “School/Kindergarten Management”. In Edge: menu (…) → Apps → Install this site as an app. Then open it from the desktop icon; it works without internet.","في Chrome: القائمة (⋮) ← تثبيت «إدارة المدرسة/الروضة». في Edge: القائمة (…) ← التطبيقات ← تثبيت هذا الموقع كتطبيق. ثم افتحه من أيقونة سطح المكتب؛ يعمل بدون إنترنت."],x_bkTitle:["Backup reminder","تذكير بالنسخ الاحتياطي"],x_bkNever:["No backup file has been downloaded yet.","لم يتم تنزيل ملف نسخة احتياطية بعد."],x_bkOld:["Last backup file was","آخر نسخة احتياطية كانت قبل"],x_bkDays:["days ago.","يوما."],x_bkNow:["Download backup","تنزيل نسخة احتياطية"],x_bkLater:["Remind me tomorrow","ذكرني غدا"],
  nPortal:["Parents","أولياء الأمور"],x_ppTitle:["Parent portal","بوابة أولياء الأمور"],
  x_ppHelp:["Each parent gets a private link that shows only their child: attendance, grades, fees status, daily reports and the teacher note. Press Publish to update what parents see. Anyone with a child's link can see that child's page, so send it only to that parent.","يحصل كل ولي أمر على رابط خاص يعرض طفله فقط: الحضور والعلامات والرسوم والتقارير اليومية وملاحظة المعلم. اضغط نشر لتحديث ما يراه أولياء الأمور. أي شخص لديه رابط الطفل يرى صفحته، لذا أرسله لولي الأمر فقط."],
  x_ppNeedFb:["The parent portal works only in the Firebase online versions. In this version it is off.","بوابة أولياء الأمور تعمل فقط في نسخ Firebase عبر الإنترنت. في هذه النسخة هي معطلة."],
@@ -2383,7 +2389,83 @@ function bdBanner(){
   var mine=myClasses().map(function(c){return c.id}),b=bdToday().filter(function(x){return mine.indexOf(x.s.classId)>=0});if(!b.length)return"";
   return '<div class="banner info" style="margin-top:12px">🎂 <b>'+esc(t("x_bdBanner"))+":</b> "+esc(b.map(function(x){return x.s.name+(x.age!=null?" ("+x.age+")":"")}).join("، "))+' <button class="btn sm" data-act="bdOpen">'+esc(t("nToday"))+"</button></div>";
 }
-function extBanners(){return backupBanner()+bdBanner()}
+function extBanners(){return backupBanner()+abkBanner()+bdBanner()}
+/* v1.12 task 2: automatic backup to a folder (admin only, per device). Settings live in localStorage; the folder handle lives in ABK.dir and in IndexedDB (sd-abk/h/dir). */
+var ABK={dir:null,busy:false,paused:false};
+function abkGetLS(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+function abkSetLS(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+function abkOn(){return abkGetLS("sd-abk-on","")==="1"}
+function abkSetOn(v){try{if(v)localStorage.setItem("sd-abk-on","1");else localStorage.removeItem("sd-abk-on")}catch(e){}}
+function abkPad(n){return n<10?"0"+n:""+n}
+function idbOpen(){return new Promise(function(res,rej){var rq=indexedDB.open("sd-abk",1);rq.onupgradeneeded=function(){rq.result.createObjectStore("h")};rq.onsuccess=function(){res(rq.result)};rq.onerror=function(){rej(rq.error)}})}
+async function idbGet(key){var dbx=await idbOpen();return new Promise(function(res,rej){var tx=dbx.transaction("h","readonly"),rq=tx.objectStore("h").get(key);rq.onsuccess=function(){dbx.close();res(rq.result)};rq.onerror=function(){dbx.close();rej(rq.error)}})}
+async function idbPut(key,val){var dbx=await idbOpen();return new Promise(function(res,rej){var tx=dbx.transaction("h","readwrite");try{tx.objectStore("h").put(val,key)}catch(e){dbx.close();rej(e);return}tx.oncomplete=function(){dbx.close();res(true)};tx.onerror=function(){dbx.close();rej(tx.error)};tx.onabort=function(){dbx.close();rej(tx.error||new Error("abort"))}})}
+async function abkPrune(dir){try{var names=[];for await(var en of dir.values()){if(en.kind==="file"&&en.name.indexOf("school-backup-auto-")===0&&/\.json$/.test(en.name))names.push(en.name)}names.sort();var extra=names.length-30;for(var i=0;i<extra;i++)await dir.removeEntry(names[i])}catch(e){sdLog("abk-prune",e)}}
+/* one save; fromClick decides whether to ask for permission and whether to toast */
+async function abkSave(fromClick,when){
+  if(ABK.busy||!window.__ONLINEPIN)return false;
+  if(!fromClick&&!abkLoaded())return false;
+  var mode=abkGetLS("sd-abk-mode","folder"),dir=ABK.dir,now=when||Date.now();
+  /* I2: no handle on the automatic path means the folder must be chosen again (banner) */
+  if(mode!=="downloads"&&!dir){if(fromClick)toast(t("x_abkNoFolder"));else{ABK.paused="nofolder";sched()}return false}
+  if(mode==="downloads"&&!downloads){if(fromClick)toast(t("errWrite"));return false}
+  ABK.busy=true;
+  try{
+    if(mode!=="downloads"){
+      var perm=await dir.queryPermission({mode:"readwrite"});
+      if(perm!=="granted"&&fromClick)perm=await dir.requestPermission({mode:"readwrite"});
+      if(perm!=="granted"){if(ABK.paused!==true){ABK.paused=true;sched()}if(fromClick)toast(t("x_abkPaused"));return false}
+      ABK.paused=false;
+    }
+    var d=new Date(now),name="school-backup-auto-"+todayISO()+"-"+abkPad(d.getHours())+abkPad(d.getMinutes())+".json",text=JSON.stringify(await backupFull(),null,1);
+    if(mode==="downloads")await downloads.save({filename:name,data:text});
+    else{var fh=await dir.getFileHandle(name,{create:true}),wr=await fh.createWritable();await wr.write(text);await wr.close();await abkPrune(dir)}
+    abkSetLS("sd-abk-last",now);markBackup();
+    if(fromClick)toast(t("x_abkSaved"));
+    sched();return true;
+  }catch(e){sdLog("abk",e);if(!fromClick&&e&&(e.name==="NotFoundError"||e.name==="NotAllowedError"||e.name==="InvalidStateError")){ABK.paused="nofolder";sched()}if(fromClick)toast(t("errWrite"));return false}
+  finally{ABK.busy=false}
+}
+async function abkPick(){
+  try{
+    var h=await window.showDirectoryPicker({id:"sd-backups",mode:"readwrite",startIn:"documents"});
+    ABK.dir=h;ABK.paused=false;abkSetLS("sd-abk-mode","folder");abkSetOn(true);
+    try{await idbPut("dir",h)}catch(e){sdLog("abk-idb",e)}
+    await abkSave(true);
+  }catch(e){if(!e||e.name!=="AbortError")sdLog("abk-pick",e)}
+}
+/* data loaded: admin gets a listener for every COLS collection (boot), each sets ready[col] on its first snapshot */
+function abkLoaded(){return COLS.every(function(c){return !!ready[c]})&&!!ready.settings&&!!S.students&&S.students.length>0}
+/* scheduler: runs when on, admin, data loaded, and the interval has passed */
+async function abkTick(now){
+  if(!window.__ONLINEPIN||!isAdmin||!abkOn()||!abkLoaded())return false;
+  var last=Number(abkGetLS("sd-abk-last",0))||0,hrs=Number(abkGetLS("sd-abk-int","24"))||24;
+  if(now-last<hrs*3600000)return false;
+  return abkSave(false,now);
+}
+window.__sdAbkTick=abkTick;
+async function abkBoot(){
+  try{if(!ABK.dir){var hd=await idbGet("dir");if(!ABK.dir&&hd)ABK.dir=hd}}catch(e){sdLog("abk-idb",e)}
+  var tries=0,w=setInterval(function(){tries++;if(abkLoaded()||tries>600){clearInterval(w);abkTick(Date.now())}},1000);
+  setInterval(function(){abkTick(Date.now())},60000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)abkTick(Date.now())});
+}
+document.addEventListener("change",function(ev){var el=ev.target;if(!el||el.id!=="abkInt")return;abkSetLS("sd-abk-int",el.value==="12"?"12":"24");sched()});
+function abkBanner(){
+  if(!isAdmin||!window.__ONLINEPIN||!ABK.paused||!abkOn())return"";
+  if(ABK.paused==="nofolder")return '<div class="banner" style="margin-top:12px"><b>'+esc(t("x_abkRepick"))+'</b> <button class="btn sm pri" data-act="abkPick">'+esc(t("x_abkPick"))+"</button></div>";
+  return '<div class="banner" style="margin-top:12px"><b>'+esc(t("x_abkPaused"))+'</b> <button class="btn sm pri" data-act="abkAllow">'+esc(t("x_abkAllow"))+"</button></div>";
+}
+function abkCard(){
+  if(!isAdmin||!window.__ONLINEPIN)return"";
+  var mode=abkGetLS("sd-abk-mode","folder"),on=abkOn(),ivl=abkGetLS("sd-abk-int","24")==="12"?"12":"24",last=Number(abkGetLS("sd-abk-last",0))||0;
+  var where=mode==="downloads"?t("x_abkDlMode"):(ABK.dir?esc(ABK.dir.name):t("x_abkNoFolder"));
+  var status=where+" · "+t("x_abkLast")+": "+(last?esc(new Date(last).toLocaleString(lang==="ar"?"ar":"en")):t("x_abkNever"))+(on?"":" · "+t("x_abkOffTxt"));
+  var pick=typeof window.showDirectoryPicker==="function"?'<button class="btn pri" data-act="abkPick">'+esc(t("x_abkPick"))+"</button>":'<button class="btn pri" data-act="abkDl">'+esc(t("x_abkDlBtn"))+"</button>";
+  var sel='<label for="abkInt">'+esc(t("x_abkHow"))+'</label> <select id="abkInt"><option value="12"'+(ivl==="12"?" selected":"")+">"+esc(t("x_abkEvery12"))+'</option><option value="24"'+(ivl==="24"?" selected":"")+">"+esc(t("x_abkDay"))+"</option></select>";
+  var off=on?' <button class="btn" data-act="abkOff">'+esc(t("x_abkOff"))+"</button>":"";
+  return '<div class="card sd-abk-card" style="margin:0 0 12px"><b>'+esc(t("x_abkTitle"))+'</b><p class="muted" style="margin:4px 0 8px">'+esc(t("x_abkHelp"))+'</p><p style="margin:0 0 8px">'+status+'</p><div class="row" style="flex-wrap:wrap;gap:8px;align-items:center">'+pick+" "+sel+' <button class="btn" data-act="abkNow">'+esc(t("x_abkNow"))+"</button>"+off+"</div></div>";
+}
 
 /* Minimal QR code encoder: byte mode, error level M, versions 1-10 */
 function QRM(text){
@@ -2918,7 +3000,13 @@ async function EXT5(a,el,id,v){
 }
 async function EXT3(a,el,id,v){
   switch(a){
+  case"sdInstall":{var ir=window.__sdInstallPress?await window.__sdInstallPress():"help";if(ir==="accepted")toast(t("x_instDone"));else if(ir==="help")toast(t("x_instHelp"));sched();return true}
   case"bkNow":{if(downloads){try{await downloads.save({filename:"school-backup-"+todayISO()+".json",data:JSON.stringify(await backupFull(),null,1)});markBackup()}catch(e){sdLog("backup-save",e);toast(t("errWrite"))}}sched();return true}
+  case"abkPick":{await abkPick();sched();return true}
+  case"abkDl":{abkSetLS("sd-abk-mode","downloads");abkSetOn(true);await abkSave(true);sched();return true}
+  case"abkNow":{await abkSave(true);sched();return true}
+  case"abkOff":{abkSetOn(false);ABK.paused=false;sched();return true}
+  case"abkAllow":{try{if(!ABK.dir)await abkPick();else if((await ABK.dir.requestPermission({mode:"readwrite"}))==="granted")await abkSave(true)}catch(e){sdLog("abk-allow",e)}sched();return true}
   case"bkLater":{try{localStorage.setItem("sd-bk-snooze",String(Date.now()+86400000))}catch(e){}sched();return true}
   case"bdOpen":UI.view="today";UI.tdTab="bday";sched();return true;
   case"ppPublish":{var n=await publishPortal();if(n)toast(t("x_ppDone")+": "+n);return true}
@@ -2983,6 +3071,14 @@ var archLive=false;
 function archiveLoad(){if(archLive||!db||!window.__ONLINEPIN)return;archLive=true;
   db.collection("archive").onSnapshot(function(snap){S.archive=snap.docs.map(function(d){return Object.assign({},d.data(),{id:d.id})});ready.archive=true;sched()},function(e){archLive=false;sdLog("archive-listen",e)})}
 VIEWS.archive=function(e){archiveLoad();var b=_arch(e);return isAdmin?b+rolloverCard()+logView():b};
+/* v1.12: "Install on this PC" card, online app only, hidden once installed */
+function sdInstallCard(){
+  if(!window.__ONLINEPIN||window.__sdInstalled())return"";
+  return '<div class="card sd-inst-card" style="margin:0 0 12px"><b>'+esc(t("x_instTitle"))+'</b><p class="muted" style="margin:4px 0 8px">'+esc(t("x_instCardHelp"))+'</p><div class="row"><button class="btn pri" data-act="sdInstall">'+esc(t("x_instBtn"))+"</button></div></div>";
+}
+(function(){var _a3=VIEWS.archive;VIEWS.archive=function(e){var h=_a3(e),k=h.indexOf("</p>");if(k<0)return h;k+=4;return h.slice(0,k)+sdInstallCard()+h.slice(k)}})();
+/* v1.12 task 2: automatic backup card, right after the install card (or at the top) */
+(function(){var _a4=VIEWS.archive;VIEWS.archive=function(e){var h=_a4(e),c=abkCard();if(!c)return h;var ic=sdInstallCard(),k=ic&&h.indexOf(ic)>=0?h.indexOf(ic)+ic.length:0;return h.slice(0,k)+c+h.slice(k)}})();
 
 
 /* ================= v1.2: owner devices, data loading, diagnostics ================= */
@@ -3265,6 +3361,7 @@ async function boot(){
   sched();
 }
 boot();
+abkBoot();
 setInterval(function(){if(S.settings)remTick(Date.now())},30000);
 })();
 </script>

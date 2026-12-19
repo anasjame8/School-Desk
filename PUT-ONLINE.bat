@@ -3,7 +3,7 @@ chcp 65001 >nul
 cd /d "%~dp0"
 title School Desk - put it online
 echo.
-echo  Pride of Samara School Desk - putting the new version online (app + database rules)
+echo  School/Kindergarten Management - putting the new version online (app + database rules)
 echo  ==================================================================================
 echo.
 where node >nul 2>nul
@@ -15,12 +15,12 @@ if errorlevel 1 (
   exit /b
 )
 echo  Step 1 of 2: sign in to Firebase. A browser window opens - choose the Google
-echo  account that owns "pride-of-samara" and press Allow. (Only the first time.)
+echo  account that owns "pride-of-samarra" and press Allow. (Only the first time.)
 echo.
 call npx --yes firebase-tools@13 login
 echo.
 echo  Step 2 of 2: uploading...
-call npx --yes firebase-tools@13 deploy --only firestore:rules,hosting --project pride-of-samara
+call npx --yes firebase-tools@13 deploy --only firestore:rules,hosting --project pride-of-samarra
 echo.
 echo  If you see "Deploy complete!" above: open the Hosting URL on your MAIN ADMIN PC first,
 echo  sign in as admin, then add your phone in Setup ^> Owner devices.

@@ -1,9 +1,9 @@
-/* School Desk service worker v1.10
+/* School Desk service worker v1.11
    - Cache name carries the version; bump it on every release (finding 10).
    - App files: network first, cache fallback (so updates arrive).
    - Firebase SDK from gstatic: versioned URLs, cache first (finding 6: the installed app opens offline).
    - firebase-config.js is cached so the app can start offline. */
-const C="school-desk-v1.10";
+const C="school-desk-v1.11";
 const F=["./","index.html","manifest.json","icon-192.png","icon-512.png","firebase-config.js"];
 const SDK=["https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"];
 self.addEventListener("install",e=>{

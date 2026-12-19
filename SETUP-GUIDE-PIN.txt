@@ -1,4 +1,4 @@
-PRIDE OF SAMARA - SCHOOL DESK, ONLINE WITH A PRIVATE LINK AND PIN CODES
+SCHOOL/KINDERGARTEN MANAGEMENT, ONLINE WITH A PRIVATE LINK AND PIN CODES
 =======================================================================
 No email and no password for anybody. Each person opens your private link and types a PIN.
 Your data is stored online in Firebase (free plan), so every PC and phone sees the same data.
@@ -21,7 +21,7 @@ WHAT YOU NEED
 
 STEP 1 - Create the Firebase project
 1. Open https://console.firebase.google.com and sign in with your Google account.
-2. Press "Create a project". Name: pride-of-samara. Turn Google Analytics OFF. Create.
+2. Press "Create a project". Name: pride-of-samarra. Turn Google Analytics OFF. Create.
 
 STEP 2 - Turn on Anonymous sign-in (this replaces usernames and passwords)
 1. Left menu: Build > Authentication > Get started.

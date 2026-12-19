@@ -1,7 +1,7 @@
 {
- "name": "Pride of Samara School Desk",
+ "name": "School/Kindergarten Management",
  "short_name": "School Desk",
- "description": "Attendance, grades and timetable for Pride of Samara kindergarten",
+ "description": "Attendance, grades and timetable for schools and kindergartens",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",

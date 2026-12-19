@@ -7,7 +7,7 @@ Before you start: firebase-config.js must have your real apiKey and appId (not P
    A black Command Prompt window opens in this folder.
 3. Sign in to Firebase (once per PC). Type, then press Enter:
       npx firebase-tools@13 login
-   A browser page opens: choose the Google account that owns "pride-of-samara" and press Allow.
+   A browser page opens: choose the Google account that owns "pride-of-samarra" and press Allow.
 4. Put the app and the database rules online. Type, then press Enter:
       npx firebase-tools@13 deploy --only firestore:rules,hosting
    Wait until it says "Deploy complete!" and shows the Hosting URL.

@@ -5,7 +5,7 @@ No command window is needed. Everything is done in the web browser.
 
 Part A: Firebase rules (the database rules). First time only, or when firestore.rules changes. 1.10 did not change the rules, so skip Part A for this update.
 1. Open https://console.firebase.google.com
-2. Open the project pride-of-samara.
+2. Open the project pride-of-samarra.
 3. Click Build, then Firestore Database.
 4. Click the Rules tab.
 5. Click inside the box, press Ctrl+A to select all, then press Delete.
@@ -13,7 +13,7 @@ Part A: Firebase rules (the database rules). First time only, or when firestore.
 7. Go back to the Firebase box. Press Ctrl+V to paste.
 8. Click Publish.
 
-Note: Part A needs the Google account that owns pride-of-samara.
+Note: Part A needs the Google account that owns pride-of-samarra.
 
 Part B: the site (first time only)
 1. Open https://app.netlify.com/drop and sign in to Netlify (free).
@@ -37,7 +37,7 @@ Before you upload: the file firebase-config.js in UPLOAD-THIS-FOLDER must have t
 
 الجزء A: قواعد Firebase (قواعد قاعدة البيانات). للمرة الأولى فقط، أو عند تغيير الملف firestore.rules. الإصدار 1.10 لم يغيّر القواعد، لذلك تخطَّ الجزء A في هذا التحديث.
 1. افتح الرابط https://console.firebase.google.com
-2. افتح المشروع pride-of-samara.
+2. افتح المشروع pride-of-samarra.
 3. اضغط Build ثم Firestore Database.
 4. اضغط تبويب Rules.
 5. اضغط داخل المربع، ثم اضغط Ctrl+A لتحديد الكل، ثم اضغط Delete.
@@ -45,7 +45,7 @@ Before you upload: the file firebase-config.js in UPLOAD-THIS-FOLDER must have t
 7. ارجع إلى مربع Firebase. اضغط Ctrl+V للصق.
 8. اضغط Publish.
 
-ملاحظة: الجزء A يحتاج إلى حساب Google الذي يملك المشروع pride-of-samara.
+ملاحظة: الجزء A يحتاج إلى حساب Google الذي يملك المشروع pride-of-samarra.
 
 الجزء B: الموقع (مرة واحدة فقط)
 1. افتح الرابط https://app.netlify.com/drop وسجل الدخول إلى Netlify (مجاني).

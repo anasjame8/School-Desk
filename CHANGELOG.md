@@ -1,10 +1,15 @@
-# Pride of Samara School Desk: version history
+# School/Kindergarten Management: version history
 
 How version numbers work:
 - Each approved update adds 0.1 (1.0, 1.1, 1.2 ...).
 - A big change (new sign-in system, new database layout) moves to the next whole number (2.0).
 - Before an update is applied, the current version is saved as _versions/School-Desk-v<number>.zip, so you can always go back.
 - VERSION.txt always holds the current number.
+
+## 1.11 (2026-12-19)
+- The app's name is now "School/Kindergarten Management" (Arabic: إدارة المدرسة/الروضة). "Pride of Samara" was only an example name. A school that already saved its own name in Settings keeps it.
+- Fixed the Firebase project name in the settings file and the upload scripts: the real project is "pride-of-samarra" (two r's). The old spelling made uploads fail with "Failed to get Firebase project".
+- Database rules for 1.10 published in the Firebase console on 2026-12-19.
 
 ## 1.10 (2026-12-19): staff notifications
 

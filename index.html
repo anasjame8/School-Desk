@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-EEubjMkO4AdqhdV8YMY10yJkzo0aAfcIFNoPNzWS1M0=' 'sha256-HQ8ACN2hXlRf03E3Of/xp+uwdOUgcovMxNDpfguQbvA=' 'sha256-dsPGP/wPTWzbj0LJckwcRIdf3J0zGc8S7GYBcyQBZeA='; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-VrVw2FvhF7lm6mmE9hSLfh2xoToNCQcEEmuRIrRSnw0=' 'sha256-kQUUVm4+063v63Ec5GFT7rNR72sohe9Pc71pwk0SOuA=' 'sha256-Pcin3nncprdaSELOFSd/MBoInEtAZon6JjAjTEtePas='; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2e6b3f">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -10,7 +10,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
 </head><body>
-<title>Samara School Desk</title>
+<title>School/Kindergarten Management</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Bricolage+Grotesque:wght@600;700&display=swap">
 <style>
@@ -247,7 +247,7 @@ html.xp,html.xp body{background:#fff!important}
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="false"></div>
 <script>
 /* v1.2: app version and a small error log shared by both scripts (finding 7: no more silent errors) */
-const APP_VERSION="1.10";window.APP_VERSION=APP_VERSION;
+const APP_VERSION="1.11";window.APP_VERSION=APP_VERSION;
 window.__SD_ERRS=[];
 /* v1.9: only real images and colours may reach the page (stored data is never trusted as HTML) */
 window.safeImg=function(u){u=String(u||"");return/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=\s]+$/.test(u)?u.replace(/\s+/g,""):""};
@@ -286,7 +286,7 @@ addEventListener("error",function(ev){sdLog("error",ev.error||ev.message)});
   var CSS='#loginOverlay{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:16px;background:#f3f5f2;color:#1f2a24;font-family:system-ui,Segoe UI,Tahoma,sans-serif;overflow:auto}@media(prefers-color-scheme:dark){#loginOverlay{background:#121a15;color:#e8eee9}#loginOverlay .box{background:#1a2520;border-color:#2e3d34}#loginOverlay select,#loginOverlay input{background:#121a15;color:#e8eee9;border-color:#2e3d34}}#loginOverlay .box{width:min(420px,100%);background:#fff;border:1px solid #d9dfd9;border-radius:14px;padding:22px}#loginOverlay h1{font-size:24px;margin:0 0 4px}#loginOverlay h2{font-size:18px;margin:0 0 8px}#loginOverlay .sb{margin:0 0 14px;opacity:.8}#loginOverlay p{line-height:1.5}#loginOverlay label{display:block;font-weight:600;margin:12px 0 4px}#loginOverlay select,#loginOverlay input[type=text],#loginOverlay input[type=password],#loginOverlay input[type=tel]{width:100%;box-sizing:border-box;padding:11px;font:inherit;border:1px solid #c5cdc6;border-radius:8px;background:#fff;color:inherit}#loginOverlay .go{width:100%;margin-top:14px;padding:12px;font:inherit;font-weight:700;border:0;border-radius:999px;background:#2e6b3f;color:#fff;cursor:pointer}#loginOverlay .ln{width:100%;margin-top:8px;padding:10px;font:inherit;border:1px solid #c5cdc6;border-radius:999px;background:transparent;color:inherit;cursor:pointer}#loginOverlay .er{min-height:22px;margin-top:10px;color:#b3261e;font-weight:600}#loginOverlay .lk{word-break:break-all;direction:ltr;text-align:left;padding:10px;border:1px dashed #8a948d;border-radius:8px;font-size:13px;user-select:all}';
   var ov=null;
   function screen(h,after){if(!ov){ov=document.createElement("div");ov.id="loginOverlay";document.body.appendChild(ov)}
-    ov.dir=lang==="ar"?"rtl":"ltr";ov.lang=lang;document.documentElement.lang=lang;ov.innerHTML='<style>'+CSS+'</style><div class="box"><h1>'+esc(lang==="ar"?"فخر سامراء":"Pride of Samara")+'</h1><p class="sb">'+esc(tx("sub"))+' <span dir="ltr">v'+esc(window.APP_VERSION||"")+'</span></p>'+h+'<div class="er" id="er" role="status"></div><button class="ln" id="lgLang" type="button">'+esc(tx("lang"))+'</button></div>';
+    ov.dir=lang==="ar"?"rtl":"ltr";ov.lang=lang;document.documentElement.lang=lang;ov.innerHTML='<style>'+CSS+'</style><div class="box"><h1>'+esc(lang==="ar"?"إدارة المدرسة/الروضة":"School/Kindergarten Management")+'</h1><p class="sb">'+esc(tx("sub"))+' <span dir="ltr">v'+esc(window.APP_VERSION||"")+'</span></p>'+h+'<div class="er" id="er" role="status"></div><button class="ln" id="lgLang" type="button">'+esc(tx("lang"))+'</button></div>';
     ov.querySelector("#lgLang").onclick=function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("sd-lang",lang)}catch(e){}screen(h,after)};if(after)after(ov)}
   function stopScreen(w){var m={setup:["setupT","setupP"],anon:["anonT","anonP"],rules:["rulesT","rulesP"],net:["netT","netP"],quota:["quotaT","quotaP"]}[w]||["netT","netP"];
     screen('<h2>'+esc(tx(m[0]))+'</h2><p>'+esc(tx(m[1]))+'</p><button class="go" type="button" id="rl">'+esc(tx("retry"))+'</button>',function(o){o.querySelector("#rl").onclick=function(){location.reload()}});return new Promise(function(){})}
@@ -504,7 +504,7 @@ addEventListener("error",function(ev){sdLog("error",ev.error||ev.message)});
 <script>
 (function(){
 "use strict";
-var sdLog=window.sdLog||function(c,e){try{console.warn(c,e)}catch(_){}};var APP_VERSION=window.APP_VERSION||"1.10";
+var sdLog=window.sdLog||function(c,e){try{console.warn(c,e)}catch(_){}};var APP_VERSION=window.APP_VERSION||"1.11";
 var TR={en:{
 n10_close:"Close",app:"School desk",admin:"Admin",teacher:"Teacher",lang:"العربية",viewAs:"Teacher view",adminView:"Admin",
 nOverview:"Overview",nTimetable:"Timetable",nAttendance:"Attendance",nGrades:"Grades",nReports:"Reports",nTeachers:"Teachers",nStudents:"Students",nSetup:"Setup",nWeek:"My week",
@@ -591,7 +591,7 @@ dbMissing:"يجب فتح هذه الصفحة وأنت مسجّل الدخول ف
 rowsAdded:"طلاب أُضيفوا",stored:"تم الحفظ."
 }};
 var DAYN={en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],ar:["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]};
-var DEF={name:"Pride of Samara",nameAr:"فخر سامراء",year:"2026-2027",days:[0,1,2,3,4],
+var DEF={name:"School/Kindergarten Management",nameAr:"إدارة المدرسة/الروضة",year:"2026-2027",days:[0,1,2,3,4],
   periods:[{s:"08:00",e:"09:00"},{s:"09:00",e:"09:45"},{s:"10:15",e:"11:00"},{s:"11:00",e:"11:45"}],bands:[90,80,70,60]};
 var lang="en"; try{lang=localStorage.getItem("sd-lang")||"en"}catch(e){}
 function t(k){var d=TR[lang]||TR.en;return d[k]!==undefined?d[k]:(TR.en[k]!==undefined?TR.en[k]:k)}

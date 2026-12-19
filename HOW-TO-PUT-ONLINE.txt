@@ -1,0 +1,61 @@
+HOW TO PUT SCHOOL DESK ONLINE (English)
+========================================
+
+No command window is needed. Everything is done in the web browser.
+
+Part A: Firebase rules (the database rules). First time only, or when firestore.rules changes. 1.10 did not change the rules, so skip Part A for this update.
+1. Open https://console.firebase.google.com
+2. Open the project pride-of-samara.
+3. Click Build, then Firestore Database.
+4. Click the Rules tab.
+5. Click inside the box, press Ctrl+A to select all, then press Delete.
+6. Open the file firestore.rules with Notepad. It is in the main app folder, not in UPLOAD-THIS-FOLDER. Press Ctrl+A, then Ctrl+C.
+7. Go back to the Firebase box. Press Ctrl+V to paste.
+8. Click Publish.
+
+Note: Part A needs the Google account that owns pride-of-samara.
+
+Part B: the site (first time only)
+1. Open https://app.netlify.com/drop and sign in to Netlify (free).
+2. Drag the folder UPLOAD-THIS-FOLDER onto the page.
+3. Wait for the green "Published" message and the site address.
+4. Open the site address on the main admin PC first, and sign in as admin.
+
+Part C: updates later
+1. In Netlify, open your site.
+2. Click Deploys.
+3. Drag the new UPLOAD-THIS-FOLDER onto "Drag and drop your site output folder here".
+
+Before you upload: the file firebase-config.js in UPLOAD-THIS-FOLDER must have the real apiKey and appId. The owner's copy already has them.
+
+==================================================
+
+كيفية نشر برنامج مدرسة ديسك على الإنترنت (العربية)
+========================================
+
+لا حاجة إلى نافذة الأوامر. كل شيء يتم في متصفح الإنترنت.
+
+الجزء A: قواعد Firebase (قواعد قاعدة البيانات). للمرة الأولى فقط، أو عند تغيير الملف firestore.rules. الإصدار 1.10 لم يغيّر القواعد، لذلك تخطَّ الجزء A في هذا التحديث.
+1. افتح الرابط https://console.firebase.google.com
+2. افتح المشروع pride-of-samara.
+3. اضغط Build ثم Firestore Database.
+4. اضغط تبويب Rules.
+5. اضغط داخل المربع، ثم اضغط Ctrl+A لتحديد الكل، ثم اضغط Delete.
+6. افتح الملف firestore.rules بواسطة Notepad. هو موجود في المجلد الرئيسي للبرنامج، وليس داخل UPLOAD-THIS-FOLDER. اضغط Ctrl+A ثم Ctrl+C.
+7. ارجع إلى مربع Firebase. اضغط Ctrl+V للصق.
+8. اضغط Publish.
+
+ملاحظة: الجزء A يحتاج إلى حساب Google الذي يملك المشروع pride-of-samara.
+
+الجزء B: الموقع (مرة واحدة فقط)
+1. افتح الرابط https://app.netlify.com/drop وسجل الدخول إلى Netlify (مجاني).
+2. اسحب المجلد UPLOAD-THIS-FOLDER وأفلته فوق الصفحة.
+3. انتظر الرسالة الخضراء Published والعنوان الإلكتروني للموقع.
+4. افتح عنوان الموقع أولاً على حاسوب المدير الرئيسي، وسجل الدخول باسم المدير.
+
+الجزء C: التحديثات لاحقاً
+1. في Netlify افتح موقعك.
+2. اضغط Deploys.
+3. اسحب المجلد UPLOAD-THIS-FOLDER الجديد وأفلته على الخانة "Drag and drop your site output folder here".
+
+قبل الرفع: يجب أن يحتوي الملف firebase-config.js داخل UPLOAD-THIS-FOLDER على القيم الحقيقية apiKey و appId. نسخة المالك تحتوي عليها.

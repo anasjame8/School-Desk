@@ -6,6 +6,46 @@ How version numbers work:
 - Before an update is applied, the current version is saved as _versions/School-Desk-v<number>.zip, so you can always go back.
 - VERSION.txt always holds the current number.
 
+## 1.10 (2026-12-19): staff notifications
+
+Files changed: index.html, sw.js.
+
+- Pop-ups: up to 5 show at once. Each stays for 10 seconds, then the next ones follow.
+- Click anywhere on the page to clear the pop-ups. Move the mouse over a pop-up to pause its timer. The × button closes one pop-up.
+- Bell with a red count, and a list. Filters: All, Unread, Requests, Announcements. "Mark all as read" button. The bell shows the last 60 days (older notices stay in the database).
+- Automatic notices:
+  - Attendance change request: goes to the admin.
+  - Request approved or refused: goes to that teacher.
+  - New calendar event: goes to all staff.
+  - Leave recorded: goes to that teacher.
+  - Low stock: goes to the admin.
+  - All notices are stored in English and Arabic.
+- Class reminder: 5 minutes before each lesson, for that lesson's teacher. Once per lesson per day. No reminder on a school-day-off, a calendar holiday, or the teacher's leave day. Optional browser alert when the tab is in the background, after "Allow alerts on this device".
+- Announcements by the admin:
+  - To all staff, to all teachers, to one class's teachers, or to chosen people.
+  - Important announcements are pinned.
+  - The admin sees "Read by X of N".
+- Service-worker cache: school-desk-v1.10.
+- Tests: smoke 49/49, v18 23/23, v17 14/14, Claude page 9/9, v1.10 features 87/87.
+- Backup of the previous version: _versions/School-Desk-v1.9.zip 
+
+- 2026-12-19 (still 1.9): firestore.rules old-page claim date moved from 24 Dec 2026 to 15 Jan 2027, because the app was not online yet. Old rules file: _versions/rules/firestore.rules.before-2026-12-19
+
+## 1.9 (2026-12-10): security fixes after the security agents' attack test
+Files changed: index.html, sw.js, firestore.rules. Found by the security reviewer and a hands-on attack test; every fix re-tested by both (all fixed, no new issues).
+- Critical: a teacher (anyone with the school link) could hide a script in the school logo, a child's photo, a pickup photo or a class colour, and it would run on the admin's device and make the teacher an owner device. Now only real images (PNG, JPEG, WebP, GIF) and #colour codes are accepted everywhere.
+- Critical: a fake parent page could run a script on the device that opened it. Parent pages now show only numbers, a checked colour and a digits-only WhatsApp number.
+- New: a strict Content Security Policy. Only the app's own scripts and the Firebase scripts can run, so even a missed hole cannot run injected code (tested).
+- High: a link with a different school key switched the device silently. It now asks "Open a different school?" and keeps your school unless you say yes. A school with no admin PIN no longer opens as admin on a device that did not create it, without asking.
+- High: "Keep me signed in" is now off by default for admin and HR (on for teachers), so a stolen or shared PC does not stay signed in as admin.
+- High: the 5-wrong-PINs lock now survives a page reload and gets longer each time (30 s, 1 min, 2 min, ...).
+- Medium: CSV exports put an apostrophe before cells starting with = + - @, so a child's name cannot run a formula in Excel.
+- Rules: the owner list can lose only one device per change; recovery codes are stamped by the server and expire after one year (make a new code after publishing); registration items need a numeric time; the old-page claim date is 24 December 2026.
+- Service worker: caches only good files and never stores the school key from the link. Registration inbox imports at most 50 per run. Secret keys are never made without the browser's secure random generator.
+- Still open, by design or needing the Firebase console: anyone with the school link can read and change school data and read the PIN hashes (choose the e-mail sign-in 2.0 to close this); spam on the registration form and storage abuse need App Check and a budget alert in the Firebase console.
+- Version 1.9, service-worker cache school-desk-v1.9. Tests: smoke 49/49, v1.8 features 23/23, Claude page 9/9, v1.7 features 14/14, CSP and lockout check passed.
+- Backup of the previous version: _versions/School-Desk-v1.8.zip
+
 ## 1.8 (2026-12-06): reminders to many parents, recovery code, moving to a new school key
 Files changed: index.html, sw.js, firestore.rules. Tested by the QA agent (4 bugs found and fixed, re-tested) and reviewed by the security reviewer (no blocking issues; cleanup order fixed).
 - Fees: "Send to all (N)" steps through every family that owes this month, one WhatsApp message at a time (Arabic or English). Today: the same for children marked absent today. Brothers and sisters with the same phone get one message listing each child (fees: each amount and the total). Children without a phone are left out and counted.

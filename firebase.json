@@ -9,6 +9,7 @@
       "**/_*/**",
       "*.txt",
       "*.md",
+      "*.log",
       "DEMO-DATA-restore-me.json",
       "firestore.rules",
       "**/node_modules/**",

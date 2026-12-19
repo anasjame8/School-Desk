@@ -1,4 +1,4 @@
-PUT SCHOOL DESK ON FIREBASE (version 1.8) - about 10 minutes
+PUT SCHOOL DESK ON FIREBASE (version 1.9) - about 10 minutes
 =============================================================
 Before you start: firebase-config.js must have your real apiKey and appId (not PASTE-...).
 
@@ -20,7 +20,7 @@ What gets uploaded: index.html, sw.js, firebase-config.js, manifest.json and the
 Not uploaded (firebase.json says so): folders starting with "_", .txt and .md files, the demo data, firestore.rules.
 The database rules are published separately by the same command.
 
-The old-page claim date in firestore.rules is 12 December 2026. If you publish after 9 December, tell Claude
-to move it, or change the line "timestamp.date(2026, 12, 12)" to about a week after you publish.
+The old-page claim date in firestore.rules is 15 January 2027. If you publish after 12 January, tell Claude
+to move it, or change the line "timestamp.date(2027, 1, 15)" to about a week after you publish.
 
 To go back: unzip the zip you want from _versions over this folder and run step 4 again.

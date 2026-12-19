@@ -1,5 +1,5 @@
 rules_version = '2';
-// School Desk v1.8 rules (v1.2 + recovery codes). Publish only after the owner approves (Firebase console > Firestore Database > Rules).
+// School Desk v1.9 rules (v1.2 + recovery codes + security fixes of 2026-12-10). Publish only after the owner approves (Firebase console > Firestore Database > Rules).
 // What changed from v1.1 (see CHANGELOG):
 //  - meta/auth (PIN hashes) and meta/owner can only be changed by an owner device once the school has one (finding 1).
 //  - Parent pages (portal/) and registration forms (regforms/) can only be changed by owner devices, and only owner
@@ -14,7 +14,7 @@ service cloud.firestore {
     // The app claims them all the first time an owner device signs in, so set this to a few days
     // (at most a week) after the day you publish these rules. While it is open, someone who knows a
     // code could claim an unclaimed page first. Set on 2026-12-05 to 7 days later.
-    function legacyOpen() { return request.time < timestamp.date(2026, 12, 12); }
+    function legacyOpen() { return request.time < timestamp.date(2027, 1, 15); }
     function groupPath(g) { return /databases/$(database)/documents/deviceGroups/$(g); }
     // true when the signed-in device is listed in owner group g
     function inGroup(g) {
@@ -34,7 +34,8 @@ service cloud.firestore {
       allow update: if signedIn() && ((request.auth.uid in resource.data.uids
         && request.resource.data.keys().hasOnly(['uids', 'at', 'rcd', 'rc'])
         && request.resource.data.uids is list
-        && request.resource.data.uids.size() >= 1 && request.resource.data.uids.size() <= 10)
+        && request.resource.data.uids.size() >= 1 && request.resource.data.uids.size() <= 10
+        && request.resource.data.uids.size() >= resource.data.uids.size() - 1)
         || recoveryJoin(g));
     }
     // v1.8 recovery: a device that knows a recovery code (the id of recovery/<code>, which only lists the group)
@@ -45,6 +46,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uids', 'at', 'rcd', 'rc'])
         && exists(/databases/$(database)/documents/recovery/$(rc))
         && get(/databases/$(database)/documents/recovery/$(rc)).data.g == g
+        && request.time < get(/databases/$(database)/documents/recovery/$(rc)).data.at + duration.value(365, 'd')
         && resource.data.uids.size() < 10
         && request.resource.data.uids == resource.data.uids.concat([request.auth.uid])
         && request.resource.data.get('rcd', '') == resource.data.get('rcd', '');
@@ -53,6 +55,7 @@ service cloud.firestore {
       allow get, list, update: if false;
       allow create: if code.size() >= 20 && code.size() <= 64
         && request.resource.data.keys().hasOnly(['g', 'at'])
+        && request.resource.data.at == request.time
         && inGroup(request.resource.data.g);
       allow delete: if inGroup(resource.data.get('g', ''));
     }
@@ -126,7 +129,8 @@ service cloud.firestore {
           && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
           && request.resource.data.dob is string && request.resource.data.dob.size() <= 12
           && request.resource.data.level is string && request.resource.data.level.size() <= 60
-          && request.resource.data.notes is string && request.resource.data.notes.size() <= 500;
+          && request.resource.data.notes is string && request.resource.data.notes.size() <= 500
+          && request.resource.data.get('at', 0) is number;
         allow read, delete: if inGroup(get(formPath()).data.get('g', ''));
       }
     }
